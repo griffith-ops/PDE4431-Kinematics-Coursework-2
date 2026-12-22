@@ -14,7 +14,7 @@ A 6-joint robot arm that picks three hazard cans off the floor and places them o
 
 <a href="Kinematics/media/key_figures.png"><img src="Kinematics/media/key_figures.png" width="100%" alt="6 joints, 7 links, 1.59 m reach, 3 cans on 3 shelves, 57 second task"></a>
 
-[Robot](#1-the-robot) · [D-H parameters](#2-denavithartenberg-parameters) · [Cans and shelf](#3-the-cans-and-the-shelf) · [Simulation](#4-simulation) · [Joint motion](#5-joint-motion) · [How it works](#6-how-it-works) · [Run it](#7-how-to-run) · [Files](#8-files)
+[Robot](#1-the-robot) · [D-H parameters](#2-denavithartenberg-parameters) · [Cans and shelf](#3-the-cans-and-the-shelf) · [Simulation](#4-simulation) · [Joint motion](#5-joint-motion) · [How it works](#6-how-it-works) · [Run it](#7-how-to-run) · [Files](#8-files) · [AI declaration](#9-ai-declaration)
 
 <sub>Click any image to open it full size. The animation above opens the video.</sub>
 
@@ -236,3 +236,22 @@ python test_kinematics.py          # Automated checks
 | [`Kinematics/cad/`](Kinematics/cad) | Fusion 360 parts and the scripts that prepare them |
 | [`Kinematics/CODE_GUIDE.md`](Kinematics/CODE_GUIDE.md) | Guide to the code |
 | [`Kinematics/media/`](Kinematics/media) | Images used on this page |
+
+---
+
+## 9. AI Declaration
+
+I used Claude (Anthropic) as an AI tool in this coursework, for these purposes:
+
+- **Code:** To write, troubleshoot and debug the Python and MATLAB code, including the kinematics and the automated checks.
+- **Design support:** To suggest design options and draft the dimensioned blueprints that I modelled from.
+- **Documentation:** To draft the video script, the graphics and this README.
+
+I reviewed the results and take responsibility for the submission.
+
+**My own work**
+
+- I modelled the robot parts, the shelf and the can in Fusion 360, including the telescopic boom.
+- I chose the hazard-can task and the 6-joint design with the telescopic forearm.
+- I directed how the arm should move, and ran and reviewed the MATLAB simulation.
+- I recorded the demonstration video.
