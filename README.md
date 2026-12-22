@@ -245,7 +245,7 @@ I used Claude (Anthropic) as an AI tool in this coursework, for these purposes:
 
 - **Code:** To write, troubleshoot and debug the Python and MATLAB code, including the kinematics and the automated checks.
 - **Design support:** To suggest design options and draft the dimensioned blueprints that I modelled from.
-- **Documentation:** To draft the video script, the graphics and this README.
+- **Documentation:** To draft this README.
 
 I reviewed the results and take responsibility for the submission.
 
