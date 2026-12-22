@@ -8,9 +8,9 @@
 
 A 6-joint robot arm that picks three hazard cans off the floor and places them on three shelves at different heights. Designed in Fusion 360, with the kinematics modelled in Python and MATLAB.
 
-<a href="https://drive.google.com/file/d/1q6OmbZuZ42gEZxuC_Qxfz05sApXEmfrg/view?usp=sharing"><img src="Kinematics/media/video_thumbnail.png" width="760" alt="Watch the demonstration video"></a>
+<a href="https://youtu.be/jWMLlBI1WI4"><img src="Kinematics/media/video_thumbnail.png" width="760" alt="Watch the demonstration video"></a>
 
-### [▶ Watch the demonstration video](https://drive.google.com/file/d/1q6OmbZuZ42gEZxuC_Qxfz05sApXEmfrg/view?usp=sharing)
+### ▶ Watch the demonstration video: [YouTube](https://youtu.be/jWMLlBI1WI4) · [Google Drive](https://drive.google.com/file/d/1q6OmbZuZ42gEZxuC_Qxfz05sApXEmfrg/view?usp=sharing)
 
 [Robot](#1-the-robot) · [D-H parameters](#2-denavithartenberg-parameters) · [Cans and shelf](#3-the-cans-and-the-shelf) · [Simulation](#4-simulation) · [Joint motion](#5-joint-motion) · [How it works](#6-how-it-works) · [Run it](#7-how-to-run) · [Files](#8-files)
 
