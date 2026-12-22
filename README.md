@@ -1,14 +1,16 @@
 <div align="center">
 
-<a href="https://youtu.be/jWMLlBI1WI4"><img src="Kinematics/media/animated_banner.gif" width="100%" alt="Industrial Manipulator Kinematics Modelling: the robot moving three cans from the floor to the shelf"></a>
+<a href="https://youtu.be/jWMLlBI1WI4"><img src="Kinematics/media/animated_banner.gif" width="100%" alt="Industrial Manipulator Kinematics Modelling: The robot moving three cans from the floor to the shelf"></a>
 
 # Industrial Manipulator Kinematics Modelling
 
 **Griffith Arambhan** · M01144663 · PDE4431 Coursework 2 · Middlesex University Dubai
 
-A 6-joint robot arm that picks three hazard cans off the floor and places them on three shelves at different heights.<br>Designed in Fusion 360, with the kinematics modelled in Python and MATLAB.
+A 6-joint robot arm that picks three hazard cans off the floor and places them on three shelves at different heights.<br>Designed in <a href="https://www.autodesk.com/products/fusion-360"><img src="Kinematics/media/logos/fusion360.svg" height="18" align="absmiddle" alt="Fusion 360 logo"></a> Fusion 360, with the kinematics modelled in <a href="https://www.python.org"><img src="Kinematics/media/logos/python.svg" height="18" align="absmiddle" alt="Python logo"></a> Python and <a href="https://www.mathworks.com/products/matlab.html"><img src="Kinematics/media/logos/matlab.svg" height="18" align="absmiddle" alt="MATLAB logo"></a> MATLAB.
 
-### ▶ Watch the demonstration video: [YouTube](https://youtu.be/jWMLlBI1WI4) · [Google Drive](https://drive.google.com/file/d/1q6OmbZuZ42gEZxuC_Qxfz05sApXEmfrg/view?usp=sharing)
+### Watch the demonstration video
+
+<a href="https://youtu.be/jWMLlBI1WI4"><img src="Kinematics/media/logos/youtube.svg" height="18" align="absmiddle" alt="YouTube logo"></a> **[YouTube](https://youtu.be/jWMLlBI1WI4)** &nbsp;&nbsp;·&nbsp;&nbsp; <a href="https://drive.google.com/file/d/1q6OmbZuZ42gEZxuC_Qxfz05sApXEmfrg/view?usp=sharing"><img src="Kinematics/media/logos/google_drive.svg" height="18" align="absmiddle" alt="Google Drive logo"></a> **[Google Drive](https://drive.google.com/file/d/1q6OmbZuZ42gEZxuC_Qxfz05sApXEmfrg/view?usp=sharing)**
 
 <a href="Kinematics/media/key_figures.png"><img src="Kinematics/media/key_figures.png" width="100%" alt="6 joints, 7 links, 1.59 m reach, 3 cans on 3 shelves, 57 second task"></a>
 
@@ -22,7 +24,7 @@ A 6-joint robot arm that picks three hazard cans off the floor and places them o
 
 ## 1. The robot
 
-The arm combines a lifting column, an articulated arm and a telescopic forearm. It has **6 joints and 7 links** in an **R-P-R-R-P-R** layout: 4 revolute joints and 2 prismatic joints.
+The arm combines a lifting column, an articulated arm and a telescopic forearm. It has **6 joints and 7 links** in an **R-P-R-R-P-R** layout, with 4 revolute joints and 2 prismatic joints.
 
 <p align="center">
 <a href="Kinematics/media/manipulator_links_joints.png"><img src="Kinematics/media/manipulator_links_joints.png" width="900" alt="The manipulator with its 7 links and 6 joints labelled"></a>
@@ -51,7 +53,7 @@ The arm combines a lifting column, an articulated arm and a telescopic forearm. 
 | **L5** | Boom | Slides out by up to 100 mm in the simulation (the Fusion 360 joint allows about 125 mm) | J5 |
 | **L6** | Gripper | 300 mm, wrist pin to grip centre | J6 |
 
-### Fusion 360 design
+### <a href="https://www.autodesk.com/products/fusion-360"><img src="Kinematics/media/logos/fusion360.svg" height="18" align="absmiddle" alt="Fusion 360 logo"></a> Fusion 360 design
 
 I modelled the arm, the can and the shelf in Fusion 360. The same parts are used in the MATLAB animation.
 
@@ -84,7 +86,7 @@ The joint variables are in bold. The table uses the standard convention:
 
 `A_i = Rot_z(θ_i) · Trans_z(d_i) · Trans_x(a_i) · Rot_x(α_i)`
 
-### The same table in MATLAB
+### <a href="https://www.mathworks.com/products/matlab.html"><img src="Kinematics/media/logos/matlab.svg" height="18" align="absmiddle" alt="MATLAB logo"></a> The same table in MATLAB
 
 This is the code in [`arm_params.m`](Kinematics/matlab/arm_params.m) that builds the robot. Each row is written in the order `[a α d θ]`. The 0 in each joint variable's place is filled in as the joint moves.
 
@@ -94,10 +96,10 @@ This is the code in [`arm_params.m`](Kinematics/matlab/arm_params.m) that builds
 
 ### Reading the table
 
-- **Base frame:** it sits on the floor at the centre of the base. z points up and x points towards the cans.
-- **Row 2:** α = +90° turns the z axis horizontal, so the shoulder, elbow and wrist all move in one vertical plane.
-- **Rows 4 and 5:** a prismatic joint slides along z. Row 4 turns z along the forearm so joint 5 can extend it, and row 5 turns z back.
-- **Row 6:** the −90° offset makes q6 = 0 mean that the gripper is in line with the forearm.
+- **Base frame:** It sits on the floor at the centre of the base. The z axis points up and the x axis points towards the cans.
+- **Row 2:** The +90° in α turns the z axis horizontal, so the shoulder, elbow and wrist all move in one vertical plane.
+- **Rows 4 and 5:** A prismatic joint slides along z. Row 4 turns z along the forearm so joint 5 can extend it, and row 5 turns z back.
+- **Row 6:** The −90° offset makes q6 = 0 mean that the gripper is in line with the forearm.
 - **Maximum reach:** 0.2215 + 0.5972 + 0.4702 + 0.30 = **1.59 m** from the column axis.
 
 ---
@@ -142,23 +144,25 @@ The shelf is a 3 × 3 unit, 1.81 m wide, 2.0 m tall including the sign and 0.40 
 
 ## 4. Simulation
 
+### <a href="https://www.mathworks.com/products/matlab.html"><img src="Kinematics/media/logos/matlab.svg" height="18" align="absmiddle" alt="MATLAB logo"></a> MATLAB version
+
 The MATLAB version uses the Robotics System Toolbox and my Fusion 360 parts to animate the whole task.
 
-| Start: cans on the floor | End: cans on the shelf |
+| Start: Cans on the floor | End: Cans on the shelf |
 |:---:|:---:|
 | <a href="Kinematics/media/matlab_start.png"><img src="Kinematics/media/matlab_start.png" width="440" alt="Start position with the three cans on the floor"></a> | <a href="Kinematics/media/matlab_end.png"><img src="Kinematics/media/matlab_end.png" width="440" alt="End position with the three cans on the shelf"></a> |
 
 **For each can, the arm:**
 
-1. moves into shape above the can, then lowers on the column
-2. moves in a straight line to the can and closes the gripper
-3. lifts the can 25 cm using only the lift joint
-4. turns to the shelf and slides the can straight into its opening
-5. sets it down, opens the gripper and backs out
+1. Moves into shape above the can, then lowers on the column
+2. Moves in a straight line to the can and closes the gripper
+3. Lifts the can 25 cm using only the lift joint
+4. Turns to the shelf and slides the can straight into its opening
+5. Sets it down, opens the gripper and backs out
 
 After the third can, the arm returns home.
 
-### Python version
+### <a href="https://www.python.org"><img src="Kinematics/media/logos/python.svg" height="18" align="absmiddle" alt="Python logo"></a> Python version
 
 The Python simulator draws the arm as a stick figure, with buttons for the floor and each shelf, a full-task button, a speed slider and live joint values.
 
@@ -185,10 +189,10 @@ This graph shows all six joints and the gripper during the full 57-second task. 
 
 ## 6. How it works
 
-- **Forward kinematics:** the six D-H matrices are multiplied to find the position of every joint and the gripper.
-- **Inverse kinematics:** solved in closed form. `atan2` gives the waist angle, the cosine rule gives the shoulder and elbow, and the wrist satisfies `q3 + q4 + q6 = 0°` so the gripper stays level.
-- **Choosing between solutions (independent study):** reaching a point with a level gripper needs only 4 joints, so this arm has 2 spare. The program searches over the lift and telescope positions and picks the best posture using the **Yoshikawa manipulability index**, `w = √det(J·Jᵀ)`. It also avoids joint limits and sharp wrist bends.
-- **Trajectories:** quintic time scaling for joint moves, and straight-line paths for each approach and retreat.
+- **Forward kinematics:** The six D-H matrices are multiplied to find the position of every joint and the gripper.
+- **Inverse kinematics:** Solved in closed form. The `atan2` function gives the waist angle, the cosine rule gives the shoulder and elbow, and the wrist satisfies `q3 + q4 + q6 = 0°` so the gripper stays level.
+- **Choosing between solutions (independent study):** Reaching a point with a level gripper needs only 4 joints, so this arm has 2 spare. The program searches over the lift and telescope positions and picks the best posture using the **Yoshikawa manipulability index**, `w = √det(J·Jᵀ)`. It also avoids joint limits and sharp wrist bends.
+- **Trajectories:** Quintic time scaling for joint moves, and straight-line paths for each approach and retreat.
 
 ### Results
 
@@ -205,17 +209,17 @@ These checks are automated in `test_kinematics.py`.
 
 ## 7. How to run
 
-**Python** (3.11 or newer):
+<a href="https://www.python.org"><img src="Kinematics/media/logos/python.svg" height="18" align="absmiddle" alt="Python logo"></a> **Python** (3.11 or newer):
 
 ```bash
 cd Kinematics
 pip install -r requirements.txt
-python simulation.py               # simulator with buttons
-python simulation.py --speed 0.5   # the same at half speed
-python test_kinematics.py          # automated checks
+python simulation.py               # Simulator with buttons
+python simulation.py --speed 0.5   # The same at half speed
+python test_kinematics.py          # Automated checks
 ```
 
-**MATLAB** (R2020b or newer, with the Robotics System Toolbox): open `Kinematics/matlab/run_arm_animation.m` and press **Run**. The arm's colours need R2025a or newer.
+<a href="https://www.mathworks.com/products/matlab.html"><img src="Kinematics/media/logos/matlab.svg" height="18" align="absmiddle" alt="MATLAB logo"></a> **MATLAB** (R2020b or newer, with the Robotics System Toolbox): Open `Kinematics/matlab/run_arm_animation.m` and press **Run**. The arm's colours need R2025a or newer.
 
 ---
 
