@@ -1,20 +1,20 @@
 <div align="center">
 
+<a href="https://youtu.be/jWMLlBI1WI4"><img src="Kinematics/media/animated_banner.gif" width="100%" alt="Industrial Manipulator Kinematics Modelling: the robot moving three cans from the floor to the shelf"></a>
+
 # Industrial Manipulator Kinematics Modelling
 
-**PDE4431 Coursework 2 · Middlesex University Dubai · December 2026**
+**Griffith Arambhan** · M01144663 · PDE4431 Coursework 2 · Middlesex University Dubai
 
-**Griffith Arambhan** · M01144663
-
-A 6-joint robot arm that picks three hazard cans off the floor and places them on three shelves at different heights. Designed in Fusion 360, with the kinematics modelled in Python and MATLAB.
-
-<a href="https://youtu.be/jWMLlBI1WI4"><img src="Kinematics/media/video_thumbnail.png" width="760" alt="Watch the demonstration video"></a>
+A 6-joint robot arm that picks three hazard cans off the floor and places them on three shelves at different heights.<br>Designed in Fusion 360, with the kinematics modelled in Python and MATLAB.
 
 ### ▶ Watch the demonstration video: [YouTube](https://youtu.be/jWMLlBI1WI4) · [Google Drive](https://drive.google.com/file/d/1q6OmbZuZ42gEZxuC_Qxfz05sApXEmfrg/view?usp=sharing)
 
+<a href="Kinematics/media/key_figures.png"><img src="Kinematics/media/key_figures.png" width="100%" alt="6 joints, 7 links, 1.59 m reach, 3 cans on 3 shelves, 57 second task"></a>
+
 [Robot](#1-the-robot) · [D-H parameters](#2-denavithartenberg-parameters) · [Cans and shelf](#3-the-cans-and-the-shelf) · [Simulation](#4-simulation) · [Joint motion](#5-joint-motion) · [How it works](#6-how-it-works) · [Run it](#7-how-to-run) · [Files](#8-files)
 
-<sub>Click any image to open it full size.</sub>
+<sub>Click any image to open it full size. The animation above opens the video.</sub>
 
 </div>
 
@@ -44,7 +44,7 @@ The arm combines a lifting column, an articulated arm and a telescopic forearm. 
 | Link | Name | Key length | Moves with |
 |:---:|---|---|:---:|
 | **L0** | Base | 250 mm, floor to waist joint | Fixed |
-| **L1** | Column | Carries the carriage, up to 1.2 m above the floor | J1 |
+| **L1** | Column | Top at 1.20 m above the floor, 1.23 m with its cap | J1 |
 | **L2** | Carriage | 221.5 mm, column axis to shoulder pin | J2 |
 | **L3** | Upper arm | 597.2 mm, shoulder pin to elbow pin | J3 |
 | **L4** | Forearm sleeve | 370 to 470 mm, elbow pin to wrist pin, together with the boom | J4 |
@@ -63,21 +63,42 @@ I modelled the arm, the can and the shelf in Fusion 360. The same parts are used
 
 ## 2. Denavit–Hartenberg parameters
 
-Standard convention: `A_i = Rot_z(θ_i) · Trans_z(d_i) · Trans_x(a_i) · Rot_x(α_i)`. The joint variables are in bold.
+The D-H table defines the whole robot. Every arm position in the simulation is calculated from these six rows.
 
-| Joint | Type | θ | d (m) | a (m) | α |
-|:---:|:---:|:---:|:---:|:---:|:---:|
-| 1 | R | **q1** | 0.25 | 0 | 0° |
-| 2 | P | 0° | **d2** | 0.2215 | +90° |
-| 3 | R | **q3** | 0 | 0.5972 | 0° |
-| 4 | R | **q4** + 90° | 0 | 0 | +90° |
-| 5 | P | 0° | **d5** | 0 | −90° |
-| 6 | R | **q6** − 90° | 0 | 0.30 | 0° |
+<p align="center">
+<a href="Kinematics/media/dh_frames.png"><img src="Kinematics/media/dh_frames.png" width="860" alt="The seven D-H coordinate frames and link lengths drawn on the robot"></a>
+</p>
 
-- The base frame sits on the floor at the centre of the base. Z points up and X points towards the cans.
-- α2 = +90° turns the joint axes horizontal, so the shoulder, elbow and wrist all move in one vertical plane.
-- A prismatic joint slides along its z axis. Row 4 turns z along the forearm so joint 5 can extend it, and row 5 turns z back.
-- The maximum reach is 0.2215 + 0.5972 + 0.4702 + 0.30 = **1.59 m** from the column axis.
+### D-H table
+
+| Joint | Name | Type | θ | d (m) | a (m) | α |
+|:---:|---|:---:|:---:|:---:|:---:|:---:|
+| **1** | Waist | Revolute | **q1** | 0.25 | 0 | 0° |
+| **2** | Lift | Prismatic | 0° | **d2** | 0.2215 | +90° |
+| **3** | Shoulder | Revolute | **q3** | 0 | 0.5972 | 0° |
+| **4** | Elbow | Revolute | **q4** + 90° | 0 | 0 | +90° |
+| **5** | Telescope | Prismatic | 0° | **d5** | 0 | −90° |
+| **6** | Wrist | Revolute | **q6** − 90° | 0 | 0.30 | 0° |
+
+The joint variables are in bold. The table uses the standard convention:
+
+`A_i = Rot_z(θ_i) · Trans_z(d_i) · Trans_x(a_i) · Rot_x(α_i)`
+
+### The same table in MATLAB
+
+This is the code in [`arm_params.m`](Kinematics/matlab/arm_params.m) that builds the robot. Each row is written in the order `[a α d θ]`. The 0 in each joint variable's place is filled in as the joint moves.
+
+<p align="center">
+<a href="Kinematics/media/dh_matlab_code.png"><img src="Kinematics/media/dh_matlab_code.png" width="780" alt="The D-H lengths and table in the MATLAB code"></a>
+</p>
+
+### Reading the table
+
+- **Base frame:** it sits on the floor at the centre of the base. z points up and x points towards the cans.
+- **Row 2:** α = +90° turns the z axis horizontal, so the shoulder, elbow and wrist all move in one vertical plane.
+- **Rows 4 and 5:** a prismatic joint slides along z. Row 4 turns z along the forearm so joint 5 can extend it, and row 5 turns z back.
+- **Row 6:** the −90° offset makes q6 = 0 mean that the gripper is in line with the forearm.
+- **Maximum reach:** 0.2215 + 0.5972 + 0.4702 + 0.30 = **1.59 m** from the column axis.
 
 ---
 
@@ -95,10 +116,11 @@ All three cans share the same body. Only the sticker is different.
 |---|:---:|:---:|
 | Height | **180 mm** | 90 mm |
 | Diameter at the rims and ribs | **106 mm** | 53 mm |
+| Diameter of the label band | **102 mm** | 51 mm |
 | Diameter of the body wall | **98 mm** | 49 mm |
 | Height of the label band | **80 mm** | 40 mm |
 
-The cans, the gripper and the shelf are all drawn at twice their Fusion 360 size, so they suit an arm with a 1.59 m reach. The jaws open to 32° on approach and close to 15.8°, where they just touch the can.
+The cans, the gripper and the shelf are all drawn at twice their Fusion 360 size, so they suit an arm with a 1.59 m reach. The jaws open to 32° on approach and close to 15.8° around the label band, on the plain sides between the stickers.
 
 ### Where each can goes
 
@@ -114,7 +136,7 @@ Columns are named as you face the open front of the shelf. Heights are measured 
 <a href="Kinematics/media/cans_on_shelf.png"><img src="Kinematics/media/cans_on_shelf.png" width="820" alt="The final position of each can on the shelf"></a>
 </p>
 
-The shelf is a 3 × 3 unit, 1.81 m wide, 2.0 m tall including the sign and 0.40 m deep, with 540 mm openings. Its front is 1.0 m behind the robot's base. Each opening has a roof, so the gripper stays level and slides the can straight in.
+The shelf is a 3 × 3 unit, 1.81 m wide, 2.0 m tall including the sign and 0.40 m deep, with 540 mm openings. Its front is 1.0 m behind the centre of the robot's base. Each opening has a roof, so the gripper stays level and slides the can straight in.
 
 ---
 
