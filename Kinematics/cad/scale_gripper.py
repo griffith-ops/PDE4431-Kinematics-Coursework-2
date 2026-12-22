@@ -10,7 +10,7 @@ centre, jaw origins on their pins) and writes matlab/meshes_mm and matlab/meshes
 Two things happen:
   1. Everything is scaled by `scale` about the wrist pin (150 mm behind the grip
      centre), so the neck between forearm and palm grows with the gripper and
-     the tool length becomes A5 = 150 * scale mm.
+     the tool length becomes A6 = 150 * scale mm.
   2. In the Fusion part the jaws sit on top of the palm plate, 13 mm to one side of
      the arm's centre plane (Wrist frame +Y). The palm, pins and jaws are moved back
      by 13 * scale mm so the jaws close exactly on the grip centre. The neck stays
@@ -53,5 +53,5 @@ if __name__ == "__main__":
     for n, m in scaled(s).items():
         m.export(os.path.join(out_mm, n + ".stl"))
         mm = m.copy(); mm.apply_scale(0.001); mm.export(os.path.join(out_m, n + ".stl"))
-    print(f"gripper scale {s}: A5 = {150 * s:.1f} mm, jaw pivots at "
+    print(f"gripper scale {s}: A6 = {150 * s:.1f} mm, jaw pivots at "
           f"x = {-73.8 * s:.1f}, y = {-JAW_Y_OFFSET * s:.1f}, z = +-{40 * s:.0f} mm")

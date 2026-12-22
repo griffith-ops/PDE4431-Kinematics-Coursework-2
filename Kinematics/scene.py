@@ -68,9 +68,9 @@ def _cubby(name, col, level, colour):
 
 # One cubby per can, each on a different level (bottom / middle / top) and column.
 SHELVES = [
-    _cubby("Bottom Shelf", 2, 0, "#d62728"),   # flammable: bottom, right column (-Y)
+    _cubby("Bottom Shelf", 2, 0, "#d62728"),   # flammable: bottom, left column seen from the front (-Y)
     _cubby("Middle Shelf", 1, 1, "#ffd21a"),   # radioactive: middle, centre column
-    _cubby("Top Shelf",    0, 2, "#7ccc2e"),   # toxic: top, left column (+Y)
+    _cubby("Top Shelf",    0, 2, "#7ccc2e"),   # toxic: top, right column seen from the front (+Y)
 ]
 
 
@@ -126,7 +126,7 @@ PICK_PAD = {"centre": (1.24, 0.0), "size": (0.35, 1.40), "colour": "#4d4d4d"}
 # Gripper jaws (split out of the Fusion Wrist part). Each jaw turns about its own
 # pin, parallel to the wrist's local Y axis. Angles are the opening angle phi:
 # 0 = jaws touching at the tip (as modelled in Fusion), larger = wider open.
-# JAW_CLOSED[i] is where the jaws just touch object i (found from the jaw outline).
+# JAW_CLOSED[i] is where the jaws close around object i (from its outer width).
 # ---------------------------------------------------------------------------
 # Jaw angles do not change with scale when the cans scale by the same factor.
 # The jaws are centred on the arm plane by cad/scale_gripper.py (y = -13 mm x scale).

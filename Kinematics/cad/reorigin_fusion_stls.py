@@ -4,7 +4,7 @@
 # Move each Fusion STL so its origin/axes are its standard D-H frame {i} (mm kept).
 import sys, numpy as np, trimesh
 src, dst = sys.argv[1], sys.argv[2]
-A5 = 150.0
+A6 = 150.0    # tool length: wrist pin -> grip centre (unscaled)
 WRIST_PIN_Y = -1318.7957
 # Assembly export: arm points along world -Y, pins along world X, all joints at 0.
 # For parts 2..5: part X = world -Y, part Y = world +Z, part Z = world -X.
@@ -16,7 +16,7 @@ parts = {  # file: (rotation, origin in assembly mm, output name)
  'Carriage':  (R_arm,     (0,-221.5,1125),               'Carriage'),
  'Upper_Arm': (R_arm,     (0,-818.7015,945),             'Upper_Arm'),
  'Forearm':   (R_arm,     (0,WRIST_PIN_Y,945),           'Forearm'),
- 'Wrist':     (R_arm,     (0,WRIST_PIN_Y-A5,945),        'Wrist'),
+ 'Wrist':     (R_arm,     (0,WRIST_PIN_Y-A6,945),        'Wrist'),
 }
 for f,(R,o,out) in parts.items():
     m = trimesh.load(f'{src}/{f}.stl')

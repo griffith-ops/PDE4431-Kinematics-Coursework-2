@@ -71,7 +71,7 @@ P.PICK_PAD = [1.24 0.0 0.35 1.40];                    % centre x, y, size x, y
 
 % Gripper jaws: each turns about its pin (parallel to the wrist's Y axis).
 % phi = opening angle: 0 = tips touching, JAW_OPEN = wide open,
-% JAW_CLOSED(i) = jaws just touching object i.
+% JAW_CLOSED(i) = jaws closed around object i.
 P.JAW_PIVOT_L = [-0.0738 -0.013  0.03976] * P.GRIPPER_SCALE;   % in the Wrist (grip-centre) frame
 P.JAW_PIVOT_R = [-0.0738 -0.013 -0.04001] * P.GRIPPER_SCALE;
 P.JAW_OPEN = deg2rad(32);

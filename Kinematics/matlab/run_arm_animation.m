@@ -149,7 +149,7 @@ end
 
 % Cans: each is three meshes (tin body, coloured sticker, black symbol + word),
 % made by cad/make_cans.py. Each starts turned so its stickers face the arm's
-% plane and the jaws close on the ribs (yaw = waist angle at its pick spot).
+% plane and the jaws close on its plain sides (yaw = waist angle at its pick spot).
 objPos = P.OBJECTS;
 objYaw = atan2(objPos(:, 2), objPos(:, 1));
 partNames = {'body', 'sticker', 'symbol'};
