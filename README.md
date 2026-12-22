@@ -48,7 +48,7 @@ The arm combines a lifting column, an articulated arm and a telescopic forearm. 
 | **L2** | Carriage | 221.5 mm, column axis to shoulder pin | J2 |
 | **L3** | Upper arm | 597.2 mm, shoulder pin to elbow pin | J3 |
 | **L4** | Forearm sleeve | 370 to 470 mm, elbow pin to wrist pin, together with the boom | J4 |
-| **L5** | Boom | Slides out by up to 100 mm | J5 |
+| **L5** | Boom | Slides out by up to 100 mm in the simulation (the Fusion 360 joint allows about 125 mm) | J5 |
 | **L6** | Gripper | 300 mm, wrist pin to grip centre | J6 |
 
 ### Fusion 360 design
